@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10233f">
+<title>Opportunity Finder India</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e4eaf2;--white:#fff;--green:#087f5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,#10233f,#174b78);color:white;padding:28px 18px 34px}
+.wrap{max-width:900px;margin:auto}.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:12px 0 8px}.sub{color:#dce8f7;max-width:620px;line-height:1.5;margin:0}
+.pill{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:6px 11px;font-size:12px;margin-top:17px}
+main{padding:22px 16px 48px}.intro{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 18px}
+.searchbox{display:flex;gap:8px;margin:16px 0 12px}.searchbox input{min-width:0;flex:1;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:white}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:3px 0 14px}.filters button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:24px;padding:9px 13px;color:var(--ink);font-weight:600}
+.filters button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.sectionhead h2{font-size:19px;margin:0}.count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;flex-direction:column;min-height:205px;box-shadow:0 3px 12px #10233f08}
+.tag{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.card h3{font-size:17px;margin:8px 0 6px}.card p{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 14px;flex:1}
+.card a{display:block;text-align:center;text-decoration:none;background:#eaf1ff;color:#1748a0;padding:10px;border-radius:10px;font-size:13px;font-weight:750}
+.notice{background:#fff8e8;border:1px solid #f5dfaa;border-radius:14px;padding:14px;margin:20px 0;color:#654b13;font-size:13px;line-height:1.5}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px;background:white;border-radius:14px}
+footer{background:#10233f;color:#dce8f7;padding:24px 16px;font-size:12px;line-height:1.6}footer a{color:white}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{min-height:0}.searchbox{flex-direction:column}.searchbox input{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">A simple guide to verified opportunities</div>
+  <h1>Opportunity Finder India</h1>
+  <p class="sub">Discover scholarships, free learning, competitions and career resources from official sources.</p>
+  <span class="pill">Free to browse · Official links · Check eligibility</span>
+</div></header>
+<main class="wrap">
+  <p class="intro">We collect useful starting points in one place. Always open the original provider website and confirm the latest dates, eligibility, fees and terms before applying.</p>
+  <div class="searchbox"><input id="search" type="search" placeholder="Search scholarships, courses, jobs…" aria-label="Search opportunities"></div>
+  <div class="filters" id="filters">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="scholarship">Scholarships</button>
+    <button data-filter="learning">Free learning</button>
+    <button data-filter="career">Career</button>
+    <button data-filter="innovation">Competitions & innovation</button>
+  </div>
+  <div class="sectionhead"><h2>Explore opportunities</h2><span class="count" id="count"></span></div>
+  <div class="grid" id="cards">
+    <article class="card" data-category="scholarship" data-search="national scholarship portal india central state schemes students">
+      <span class="tag">Scholarships · Government</span><h3>National Scholarship Portal</h3>
+      <p>Explore central and state scholarship schemes. Eligibility and application dates differ by scheme.</p>
+      <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Visit official portal ↗</a>
+    </article>
+    <article class="card" data-category="learning" data-search="swayam free online courses universities india certificate exam fee">
+      <span class="tag">Learning · Government</span><h3>SWAYAM</h3>
+      <p>Learn from courses offered by Indian institutions. Learning is free; a certificate exam may have a fee.</p>
+      <a href="https://www.swayam.gov.in/" target="_blank" rel="noopener">Explore courses ↗</a>
+    </article>
+    <article class="card" data-category="career" data-search="national career service jobs internships training career counselling india">
+      <span class="tag">Career · Government</span><h3>National Career Service</h3>
+      <p>Career guidance, job listings, job fairs and related services. NCS says its registration and application services are free.</p>
+      <a href="https://www.ncs.gov.in/" target="_blank" rel="noopener">Visit NCS ↗</a>
+    </article>
+    <article class="card" data-category="innovation" data-search="atal innovation mission student innovation tinkering labs competitions">
+      <span class="tag">Innovation · Government</span><h3>Atal Innovation Mission</h3>
+      <p>Explore innovation programmes and initiatives. Check the official site for current calls and eligibility.</p>
+      <a href="https://www.aim.gov.in/" target="_blank" rel="noopener">Explore AIM ↗</a>
+    </article>
+    <article class="card" data-category="career" data-search="chhattisgarh employment portal rojgar government">
+      <span class="tag">Career · Chhattisgarh</span><h3>Chhattisgarh Employment Portal</h3>
+      <p>State employment portal listed by National Career Service. Confirm current services on the official site.</p>
+      <a href="https://erojgar.cg.gov.in/LandingSite/en/Home.aspx" target="_blank" rel="noopener">Visit state portal ↗</a>
+    </article>
+    <article class="card" data-category="learning" data-search="swayam plus courses internships education skills">
+      <span class="tag">Learning · Government</span><h3>SWAYAM Plus</h3>
+      <p>Explore learning pathways, courses and partner programmes. Check each course's cost and conditions.</p>
+      <a href="https://swayamplus.education.gov.in/" target="_blank" rel="noopener">Explore SWAYAM Plus ↗</a>
+    </article>
+  </div>
+  <div class="empty" id="empty">No matching listings. Try another keyword or category.</div>
+  <div class="notice"><strong>Stay safe:</strong> Never pay someone who promises a guaranteed scholarship, job or internship. Never share OTPs, UPI PINs or passwords. Verify the organisation and application link independently. For jobs, NCS warns that its services are free and applicants should not pay employers.</div>
+  <div class="sectionhead"><h2>How we verify listings</h2></div>
+  <p class="intro">Before adding a listing, check that its link belongs to the official organisation, confirm the opportunity is currently open, note eligibility and fees, and record the date you checked it. Remove or mark expired listings promptly. This starter site links to official portals; it does not guarantee that every programme is open to every visitor.</p>
+</main>
+<footer><div class="wrap">
+  <strong>Opportunity Finder India</strong><br>
+  Independent information directory. Not affiliated with any government department or listed organisation. External websites have their own rules and privacy policies. Do not submit personal documents through links you have not verified.
+  <p>Starter version · Built for mobile screens · No login or payment required</p>
+</div></footer>
+<script>
+const search=document.getElementById('search'), buttons=[...document.querySelectorAll('.filters button')], cards=[...document.querySelectorAll('.card')], empty=document.getElementById('empty'), count=document.getElementById('count');
+let filter='all';
+function update(){const q=search.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const ok=(filter==='all'||c.dataset.category===filter)&&(!q||(c.innerText+' '+c.dataset.search).toLowerCase().includes(q));c.style.display=ok?'flex':'none';if(ok)shown++;});empty.style.display=shown?'none':'block';count.textContent=shown+' listed';}
+buttons.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;buttons.forEach(x=>x.classList.toggle('active',x===b));update();}));search.addEventListener('input',update);update();
+</script>
+</body></html>
